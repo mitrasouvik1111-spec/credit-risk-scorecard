@@ -1,0 +1,125 @@
+{
+  "rows": 30000,
+  "bad_rate": 0.2212,
+  "train": 21000,
+  "test": {
+    "scorecard_gini": 0.516,
+    "scorecard_ks": 0.403,
+    "gbm_gini": 0.556,
+    "gbm_ks": 0.433,
+    "train_gini": 0.544,
+    "n_characteristics": 7,
+    "score_min": 452,
+    "score_max": 568
+  },
+  "iv": {
+    "status_latest": 0.878,
+    "worst_status_6m": 0.779,
+    "months_late_6m": 0.695,
+    "limit": 0.196,
+    "avg_payment": 0.188,
+    "avg_util_6m": 0.094,
+    "bill_trend": 0.076,
+    "paid_share_last_bill": 0.065,
+    "utilisation": 0.055,
+    "education": 0.035,
+    "marital": 0.005,
+    "age": 0.003
+  },
+  "policy_excluded": [
+    "education",
+    "marital"
+  ],
+  "selected": [
+    "status_latest",
+    "worst_status_6m",
+    "months_late_6m",
+    "limit",
+    "avg_payment",
+    "avg_util_6m",
+    "bill_trend"
+  ],
+  "dropped_correlated": [
+    "utilisation"
+  ],
+  "dropped_weak": [
+    "marital",
+    "age"
+  ],
+  "dropped_wrong_sign": [
+    "paid_share_last_bill"
+  ],
+  "coefficients": {
+    "status_latest": 0.586,
+    "worst_status_6m": 0.341,
+    "months_late_6m": 0.203,
+    "limit": 0.157,
+    "avg_payment": 0.609,
+    "avg_util_6m": 0.325,
+    "bill_trend": 0.343
+  },
+  "top_feature": "status_latest",
+  "cutoff": {
+    "gain_good": 1.0,
+    "loss_bad": 5.0,
+    "best_approval": 0.498,
+    "best_cutoff_score": 540,
+    "bad_rate_at_best": 0.0991,
+    "profit_best": 1817,
+    "profit_approve_all": -2946,
+    "table": [
+      {
+        "approval_rate": 0.5,
+        "cutoff_score": 540,
+        "bad_rate": 0.1,
+        "profit_units": 1800
+      },
+      {
+        "approval_rate": 0.6,
+        "cutoff_score": 537,
+        "bad_rate": 0.115,
+        "profit_units": 1674
+      },
+      {
+        "approval_rate": 0.7,
+        "cutoff_score": 525,
+        "bad_rate": 0.1238,
+        "profit_units": 1620
+      },
+      {
+        "approval_rate": 0.8,
+        "cutoff_score": 509,
+        "bad_rate": 0.1425,
+        "profit_units": 1044
+      },
+      {
+        "approval_rate": 0.9,
+        "cutoff_score": 479,
+        "bad_rate": 0.1705,
+        "profit_units": -186
+      },
+      {
+        "approval_rate": 1.0,
+        "cutoff_score": 445,
+        "bad_rate": 0.2212,
+        "profit_units": -2946
+      }
+    ]
+  },
+  "fairness": {
+    "female": {
+      "customers": 5437,
+      "default_rate": 0.2099,
+      "approval_rate": 0.5126,
+      "default_rate_if_approved": 0.0936
+    },
+    "male": {
+      "customers": 3563,
+      "default_rate": 0.2386,
+      "approval_rate": 0.4754,
+      "default_rate_if_approved": 0.108
+    }
+  },
+  "fairness_approval_ratio": 0.928,
+  "psi_train_test": 0.0006
+}
